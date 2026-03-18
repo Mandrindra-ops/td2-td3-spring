@@ -1,0 +1,8 @@
+nohup: les entrées sont ignorées
+Exception in thread "main" java.lang.NoClassDefFoundError: org/springframework/boot/SpringApplication
+	at hei.school.td1.Application.main(Application.java:10)
+Caused by: java.lang.ClassNotFoundException: org.springframework.boot.SpringApplication
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641)
+	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526)
+	... 1 more
