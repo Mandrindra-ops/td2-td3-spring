@@ -6,7 +6,7 @@ public class Student {
     private String lastName;
     private int age;
 
-    // Constructeurs (par défaut et avec paramètres)
+
     public Student() {}
 
     public Student(String reference, String firstName, String lastName, int age) {
@@ -16,7 +16,7 @@ public class Student {
         this.age = age;
     }
 
-    // Getters et setters (obligatoires pour la désérialisation JSON)
+
     public String getReference() { return reference; }
     public void setReference(String reference) { this.reference = reference; }
 

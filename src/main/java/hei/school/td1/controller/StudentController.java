@@ -18,7 +18,7 @@ public class StudentController {
     private final StudentService studentService;
     private final StudentValidator studentValidator;
 
-    // Injection par constructeur (Spring fournit les deux)
+
     public StudentController(StudentService studentService, StudentValidator studentValidator) {
         this.studentService = studentService;
         this.studentValidator = studentValidator;
@@ -27,13 +27,10 @@ public class StudentController {
     @PostMapping
     public ResponseEntity<?> createStudents(@RequestBody List<Student> newStudents) {
         try {
-            // 1. Validation
             studentValidator.validate(newStudents);
 
-            // 2. Sauvegarde
             studentService.addAll(newStudents);
 
-            // 3. Récupération de tous les étudiants
             List<Student> all = studentService.getAllStudents();
             StringBuilder sb = new StringBuilder();
             for (Student s : all) {
@@ -42,25 +39,23 @@ public class StudentController {
             if (sb.length() > 0) {
                 sb.setLength(sb.length() - 2); // enlever la dernière virgule
             }
-            // 4. Réponse 200 OK avec le texte des noms
             return ResponseEntity.ok()
                     .contentType(MediaType.TEXT_PLAIN)
                     .body(sb.toString());
 
         } catch (BadRequestException e) {
-            // Erreur de validation → 400 Bad Request
+
             return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                     .contentType(MediaType.TEXT_PLAIN)
                     .body(e.getMessage());
         } catch (Exception e) {
-            // Autre erreur → 500
+
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
     }
 
     @GetMapping
     public ResponseEntity<String> getStudents(@RequestHeader(value = "Accept", defaultValue = "text/plain") String accept) {
-        // Accepter les cas où Accept contient des paramètres (ex: "text/plain; charset=utf-8")
         if (accept != null && accept.toLowerCase().contains("text/plain")) {
             List<Student> all = studentService.getAllStudents();
             StringBuilder sb = new StringBuilder();

@@ -9,12 +9,12 @@ import java.util.List;
 public class StudentService {
     private final List<Student> students = new ArrayList<>();
 
-    // Ajouter plusieurs étudiants
+
     public void addAll(List<Student> newStudents) {
         students.addAll(newStudents);
     }
 
-    // Récupérer tous les étudiants
+
     public List<Student> getAllStudents() {
         return students;
     }
